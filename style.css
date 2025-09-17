@@ -64,21 +64,32 @@ button[disabled]{opacity:0.5;cursor:not-allowed}
 @media (max-width: 900px) and (orientation: landscape) {
   #game{display:flex;gap:12px;align-items:flex-start}
   .grid{flex:1 1 65%;grid-template-columns:160px 1fr 1fr 1fr;overflow-x:auto;position:sticky;top:var(--sticky-top);align-self:flex-start}
-  .row-label{width:auto;font-size:0.92rem}
-  .row-drop{min-height:56px;padding:8px}
+  .row-label{width:auto;font-size:0.85rem}
+  .row-drop{min-height:48px;padding:6px}
   .pool{flex:0 0 35%;width:auto}
-  .cards{min-height:260px;max-height:calc(100vh - var(--sticky-top) - 20px);overflow-y:auto}
-  .card{padding:10px 8px;font-size:0.9rem}
+  .cards{min-height:220px;max-height:calc(100vh - var(--sticky-top) - 20px);overflow-y:auto}
+  .card{padding:8px 6px;font-size:0.82rem}
+  h1{font-size:1.25rem}
+  .lead{font-size:0.85rem}
+  .grid .header{font-size:0.86rem}
 }
 
 /* Fallback for devices that don’t report orientation reliably: short viewport height */
 @media (max-height: 480px) and (min-width: 600px) {
   #game{display:flex;gap:12px;align-items:flex-start}
   .grid{flex:1 1 65%;grid-template-columns:160px 1fr 1fr 1fr;overflow-x:auto;position:sticky;top:var(--sticky-top);align-self:flex-start}
-  .row-label{width:auto;font-size:0.92rem}
-  .row-drop{min-height:56px;padding:8px}
+  .row-label{width:auto;font-size:0.85rem}
+  .row-drop{min-height:48px;padding:6px}
   .pool{flex:0 0 35%;width:auto}
-  .cards{min-height:260px;max-height:calc(100vh - var(--sticky-top) - 20px);overflow-y:auto}
-  .card{padding:10px 8px;font-size:0.9rem}
+  .cards{min-height:220px;max-height:calc(100vh - var(--sticky-top) - 20px);overflow-y:auto}
+  .card{padding:8px 6px;font-size:0.82rem}
+  h1{font-size:1.25rem}
+  .lead{font-size:0.85rem}
+  .grid .header{font-size:0.86rem}
+}
+
+/* Hide cards container when empty on mobile */
+@media (max-width: 900px) {
+  #pool.is-empty { display: none; }
 }
 

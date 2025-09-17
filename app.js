@@ -65,6 +65,7 @@ const checkBtn = document.getElementById('checkBtn');
 const resetBtn = document.getElementById('resetBtn');
 const showBtn = document.getElementById('showBtn');
 const scoreEl = document.getElementById('score');
+const poolEl = document.getElementById('pool');
 
 let dragEl = null;
 
@@ -89,6 +90,7 @@ function renderPool(){
     addDragListeners(div);
     cardsEl.appendChild(div);
   });
+  updatePoolVisibility();
 }
 
 function renderGrid(){
@@ -180,6 +182,7 @@ function addDragListeners(el){
     // restore original visibility and remove dragging class
     el.classList.remove('dragging');
     document.querySelectorAll('.row-drop.over').forEach(z=>z.classList.remove('over'));
+    updatePoolVisibility();
   });
 
   el.addEventListener('pointercancel', e=>{
@@ -205,6 +208,7 @@ function addDropListeners(zone){
     if(!card) return;
     // append card to this zone
     zone.appendChild(card);
+    updatePoolVisibility();
   });
 }
 
@@ -215,6 +219,8 @@ function clearHighlights(){
 function checkAnswers(){
   clearHighlights();
   let total=0, correct=0;
+  const eukCols = new Set(['euk-animal','euk-plant']);
+  const interchangeableRows = new Set(['ribosomes','dna-structure']);
   rows.forEach(row=>{
     cellTypes.forEach(ct=>{
       total++;
@@ -223,11 +229,15 @@ function checkAnswers(){
       // find any card in zone (only one expected)
       const card = Array.from(zone.children).find(ch => ch.dataset.rowId===row.id);
       if(card){
-        if(card.dataset.col===ct.key){
-          card.classList.add('correct'); correct++;
+        let isCorrect = false;
+        if (interchangeableRows.has(row.id) && eukCols.has(ct.key)) {
+          // For Ribosomes and DNA structure rows, allow either eukaryotic card in either euk column
+          isCorrect = eukCols.has(card.dataset.col);
         } else {
-          card.classList.add('incorrect');
+          isCorrect = (card.dataset.col === ct.key);
         }
+        if(isCorrect){ card.classList.add('correct'); correct++; }
+        else { card.classList.add('incorrect'); }
       }
     });
   });
@@ -243,22 +253,46 @@ function resetGame(){
     if(el) pool.appendChild(el);
   });
   scoreEl.textContent = '';
+  updatePoolVisibility();
 }
 
 function showAnswers(){
   // place correct card for each row into each column
   clearHighlights();
+  const eukCols = new Set(['euk-animal','euk-plant']);
+  const interchangeableRows = new Set(['ribosomes','dna-structure']);
   rows.forEach(row=>{
-    cellTypes.forEach(ct=>{
-      const zone = document.querySelector(`.row-drop[data-col="${ct.key}"][data-row-id="${row.id}"]`);
-      const id = `${row.id}__${ct.key}`;
-      const el = document.getElementById(id);
-      if(el && zone) zone.appendChild(el);
-      if(el) el.classList.add('correct');
-    });
+    if(interchangeableRows.has(row.id)){
+      // For these rows, allow either euk card in either euk column
+      const animalId = `${row.id}__euk-animal`;
+      const plantId = `${row.id}__euk-plant`;
+      const animalEl = document.getElementById(animalId);
+      const plantEl = document.getElementById(plantId);
+      // place one in each euk column for clarity
+      const animalZone = document.querySelector(`.row-drop[data-col="euk-animal"][data-row-id="${row.id}"]`);
+      const plantZone = document.querySelector(`.row-drop[data-col="euk-plant"][data-row-id="${row.id}"]`);
+      if(animalEl && animalZone) animalZone.appendChild(animalEl);
+      if(plantEl && plantZone) plantZone.appendChild(plantEl);
+      if(animalEl) animalEl.classList.add('correct');
+      if(plantEl) plantEl.classList.add('correct');
+      // prok card still goes to prokaryotic column
+      const prokZone = document.querySelector(`.row-drop[data-col="prokaryotic"][data-row-id="${row.id}"]`);
+      const prokEl = document.getElementById(`${row.id}__prokaryotic`);
+      if(prokEl && prokZone) prokZone.appendChild(prokEl);
+      if(prokEl) prokEl.classList.add('correct');
+    } else {
+      cellTypes.forEach(ct=>{
+        const zone = document.querySelector(`.row-drop[data-col="${ct.key}"][data-row-id="${row.id}"]`);
+        const id = `${row.id}__${ct.key}`;
+        const el = document.getElementById(id);
+        if(el && zone) zone.appendChild(el);
+        if(el) el.classList.add('correct');
+      });
+    }
   });
   const total = rows.length * cellTypes.length;
   scoreEl.textContent = `Score: ${total}/${total}`;
+  updatePoolVisibility();
 }
 
 checkBtn.addEventListener('click', checkAnswers);
@@ -268,3 +302,9 @@ showBtn.addEventListener('click', showAnswers);
 // initial render
 renderGrid();
 renderPool();
+
+function updatePoolVisibility(){
+  if(!poolEl || !cardsEl) return;
+  const isEmpty = cardsEl.children.length === 0;
+  poolEl.classList.toggle('is-empty', isEmpty);
+}
