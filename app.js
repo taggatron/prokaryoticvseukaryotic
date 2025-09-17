@@ -118,16 +118,12 @@ function addDragListeners(el){
   el.addEventListener('dragstart', e=>{
     dragEl = el;
     el.classList.add('dragging');
-    // hide original while dragging to avoid duplicate text
-    el.style.visibility = 'hidden';
     e.dataTransfer.setData('text/plain', el.id);
     e.dataTransfer.effectAllowed = 'move';
   });
   el.addEventListener('dragend', ()=>{ 
     dragEl=null; 
     el.classList.remove('dragging'); 
-    // restore visibility after native drag ends
-    el.style.visibility = '';
   });
 
   // pointer/touch based drag for mobile and tablet
@@ -139,8 +135,8 @@ function addDragListeners(el){
     if(e.button && e.button !== 0) return;
     el.setPointerCapture(e.pointerId);
     pointerState = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
-    // hide original while dragging and create ghost element
-    el.style.visibility = 'hidden';
+    // show original as active while dragging and create a ghost element that follows the finger
+    el.classList.add('dragging');
     // remove any previous over highlights
     document.querySelectorAll('.row-drop.over').forEach(z=>z.classList.remove('over'));
     // create ghost element
@@ -183,7 +179,6 @@ function addDragListeners(el){
     ghost = null;
     // restore original visibility and remove dragging class
     el.classList.remove('dragging');
-    el.style.visibility = '';
     document.querySelectorAll('.row-drop.over').forEach(z=>z.classList.remove('over'));
   });
 
@@ -195,7 +190,6 @@ function addDragListeners(el){
       if(ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
       ghost = null;
       el.classList.remove('dragging');
-      el.style.visibility = '';
       document.querySelectorAll('.row-drop.over').forEach(z=>z.classList.remove('over'));
     }
   });
