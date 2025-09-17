@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prokaryotic vs Eukaryotic Matching</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Match the characteristic to the correct cell type</h1>
+      <p class="lead">Drag each card into the correct column for Prokaryotic, Eukaryotic (Animal), or Eukaryotic (Plant). When you're finished click <strong>Check</strong>.</p>
+
+      <section id="game">
+        <div id="grid" class="grid">
+          <!-- grid will be rendered by app.js: first column shows the row criteria labels, then 3 columns for the cell types -->
+        </div>
+
+        <aside id="pool" class="pool">
+          <h3>Cards</h3>
+          <div id="cards" class="cards"></div>
+        </aside>
+      </section>
+
+      <div class="controls">
+        <button id="checkBtn">Check</button>
+        <button id="resetBtn">Reset</button>
+        <button id="showBtn">Show Answers</button>
+        <span id="score" class="score" aria-live="polite"></span>
+      </div>
+
+      <footer class="footer">A small interactive exercise — drag & drop to match.</footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
