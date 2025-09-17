@@ -56,3 +56,25 @@ button[disabled]{opacity:0.5;cursor:not-allowed}
 .row-drop{touch-action:manipulation}
 .dragging{position:relative}
 
+/* Mobile landscape: keep grid and pool side-by-side similar to desktop */
+@media (max-width: 900px) and (orientation: landscape) {
+  #game{display:flex;gap:12px;align-items:flex-start}
+  .grid{flex:1 1 65%;grid-template-columns:160px 1fr 1fr 1fr;overflow-x:auto}
+  .row-label{width:auto;font-size:0.92rem}
+  .row-drop{min-height:56px;padding:8px}
+  .pool{flex:0 0 35%;width:auto}
+  .cards{min-height:260px}
+  .card{padding:10px 8px;font-size:0.9rem}
+}
+
+/* Fallback for devices that don’t report orientation reliably: short viewport height */
+@media (max-height: 480px) and (min-width: 600px) {
+  #game{display:flex;gap:12px;align-items:flex-start}
+  .grid{flex:1 1 65%;grid-template-columns:160px 1fr 1fr 1fr;overflow-x:auto}
+  .row-label{width:auto;font-size:0.92rem}
+  .row-drop{min-height:56px;padding:8px}
+  .pool{flex:0 0 35%;width:auto}
+  .cards{min-height:260px}
+  .card{padding:10px 8px;font-size:0.9rem}
+}
+
